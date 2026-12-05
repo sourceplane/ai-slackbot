@@ -97,7 +97,7 @@ no restart.
 ## Limitations
 
 These policies gate **tool calls** — whether a tool runs and with what input —
-not the model's free-text output. A rule like `searchWeb` (only `vercel.com`)
+not the model's free-text output. A rule like `searchWeb` (only `developers.cloudflare.com`)
 guarantees the *search* is scoped, but it cannot stop the model from answering
 from its own training knowledge if the scoped search returns nothing. The system
 prompt asks the model to answer only from tool results; that's best-effort, not

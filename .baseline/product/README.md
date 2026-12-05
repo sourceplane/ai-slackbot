@@ -67,7 +67,7 @@ the stage URL while you test).
 | `searchWeb` | web search with [Exa](https://exa.ai) | `EXA_API_KEY` |
 
 Every call goes through `apps/api/policies/decision.rego` before it runs:
-the weather for five cities only, web search on `vercel.com` only, the die in
+the weather for five cities only, web search on `developers.cloudflare.com` only, the die in
 one channel (set `allowed_dice_channel` to yours), a single allow-listed,
 workspace-relative bash command, reads inside the workspace, no writes. A
 refusal is relayed to the user verbatim, and every reply ends with a 🔧

@@ -44,14 +44,14 @@ test_weather_denied_non_string_city if {
 test_websearch_allowed_specific_domain if {
 	call.decision.decision == "allow" with input as {
 		"tool": {"name": "searchWeb"},
-		"args": {"query": "AI SDK", "specificDomain": "vercel.com"},
+		"args": {"query": "Workers", "specificDomain": "developers.cloudflare.com"},
 	}
 }
 
 test_websearch_allowed_case_insensitive if {
 	call.decision.decision == "allow" with input as {
 		"tool": {"name": "searchWeb"},
-		"args": {"query": "AI SDK", "specificDomain": "VERCEL.COM"},
+		"args": {"query": "Workers", "specificDomain": "DEVELOPERS.CLOUDFLARE.COM"},
 	}
 }
 
@@ -61,7 +61,7 @@ test_websearch_denied_null_domain if {
 		"args": {"query": "premier league news", "specificDomain": null},
 	}
 	d.decision == "deny"
-	contains(d.reason, "vercel.com")
+	contains(d.reason, "developers.cloudflare.com")
 }
 
 test_websearch_denied_wrong_domain if {
