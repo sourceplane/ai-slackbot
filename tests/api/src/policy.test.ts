@@ -19,9 +19,9 @@ describe("the tool-call policy (apps/api/policies/decision.rego → policy.wasm)
     expect(paris.reason).toContain("Paris");
   });
 
-  it("allows a web search on vercel.com only", async () => {
-    expect((await decide("searchWeb", { query: "x", specificDomain: "vercel.com" })).decision).toBe("allow");
-    expect((await decide("searchWeb", { query: "x", specificDomain: "bbc.com" })).reason).toBe("I can only search vercel.com per policy.");
+  it("allows a web search on developers.cloudflare.com only", async () => {
+    expect((await decide("searchWeb", { query: "x", specificDomain: "developers.cloudflare.com" })).decision).toBe("allow");
+    expect((await decide("searchWeb", { query: "x", specificDomain: "bbc.com" })).reason).toBe("I can only search developers.cloudflare.com per policy.");
     expect((await decide("searchWeb", { query: "x", specificDomain: null })).decision).toBe("deny");
   });
 

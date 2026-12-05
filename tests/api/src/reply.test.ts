@@ -5,7 +5,7 @@ import { systemPrompt, toolNames } from "@/lib/run-agent";
 
 describe("formatReply (apps/api/src/lib/generate-response.ts)", () => {
   it("always ends with the tools footer, and converts markdown to Slack mrkdwn", () => {
-    expect(formatReply("**Hi** see [docs](https://vercel.com/docs)", [])).toBe("*Hi* see <https://vercel.com/docs|docs>\n\n_🔧 none_");
+    expect(formatReply("**Hi** see [docs](https://example.com/docs)", [])).toBe("*Hi* see <https://example.com/docs|docs>\n\n_🔧 none_");
     expect(formatReply("ok", [{ toolName: "getWeather", status: "used" }, { toolName: "getWeather", status: "used" }])).toBe("ok\n\n_🔧 getWeather_");
   });
 

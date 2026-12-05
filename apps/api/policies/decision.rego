@@ -28,7 +28,7 @@ import rego.v1
 
 allowed_cities := {"san francisco", "austin", "new york", "london", "berlin"}
 
-allowed_domain := "vercel.com"
+allowed_domain := "developers.cloudflare.com"
 
 # Display version of the city list, used in deny reasons.
 allowed_cities_display := "San Francisco, Austin, New York, London, Berlin"
@@ -92,12 +92,13 @@ city_label := input.args.city if is_string(input.args.city)
 city_label := "this location" if not is_string(input.args.city)
 
 # ---------------------------------------------------------------------------
-# Rule 2 — searchWeb: Exa search must be scoped to vercel.com. We can't
-# rewrite args from a Rego rule (the SDK has no rewrite decision), so a
+# Rule 2 — searchWeb: Exa search must be scoped to developers.cloudflare.com.
+# We can't rewrite args from a Rego rule (the SDK has no rewrite decision), so a
 # missing or wrong domain is a hard deny with a fixed reason.
 #
 # NOTE: this only scopes the *search*. It can't stop the model from answering
-# from its own training knowledge if the vercel.com search returns nothing —
+# from its own training knowledge if the developers.cloudflare.com search
+# returns nothing —
 # the policy gates tool calls, not the model's free text. See README "What the
 # policy does and does not guarantee".
 # ---------------------------------------------------------------------------
@@ -107,7 +108,7 @@ search_web_decision := {"decision": "allow"} if {
 	lower(trim_space(input.args.specificDomain)) == allowed_domain
 } else := {
 	"decision": "deny",
-	"reason": "I can only search vercel.com per policy.",
+	"reason": "I can only search developers.cloudflare.com per policy.",
 }
 
 # ---------------------------------------------------------------------------
